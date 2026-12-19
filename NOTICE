@@ -1,0 +1,11 @@
+AIO Sandbox Gateway Check
+Copyright 2026 Numoru
+
+This product includes software developed by Numoru (https://numoru.com).
+The tag classification and the nginx pattern were read on 2026-12-19 from public sources: the NVD
+record and VulnCheck advisory for CVE-2026-147579, the reporter's write-up
+(github.com/Teycir/agent-infra-sandbox-auth-bypass at 82d477de), issue agent-infra/sandbox#261,
+the agent-infra/sandbox repository and documentation, and the ghcr.io manifest digests of the
+1.11.0 and latest tags. The fixtures under examples/fixtures/ are fictitious configs stored as
+*.example. This project is not affiliated with, endorsed by or sponsored by ByteDance,
+agent-infra or VulnCheck.

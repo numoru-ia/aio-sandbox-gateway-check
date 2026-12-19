@@ -1,0 +1,21 @@
+# Fictitious gateway with the same map pattern as AIO Sandbox 1.11.0
+# (map on $request_method:$request_uri with a static-extension exemption).
+map "$request_method:$request_uri" $target_workflow {
+    default @proxy_with_auth;
+    "GET:/v1/ping" @proxy_without_auth;
+    "~*^GET:.+\.(js|css|svg|woff|json|ico|png)$" @proxy_without_auth;
+}
+
+server {
+    listen 8080;
+    location / {
+        try_files /nonexistent $target_workflow;
+    }
+    location @proxy_with_auth {
+        auth_request /_auth_handler;
+        proxy_pass http://127.0.0.1:18091;
+    }
+    location @proxy_without_auth {
+        proxy_pass http://127.0.0.1:18091;
+    }
+}

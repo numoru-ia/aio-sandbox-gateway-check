@@ -1,0 +1,14 @@
+# Fictitious deployment. Do not run.
+services:
+  agent:
+    image: example.com/acme/agent-worker:3.2.0
+    environment:
+      SANDBOX_URL: http://sandbox:8080
+  sandbox:
+    image: ghcr.io/agent-infra/sandbox:latest
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      SANDBOX_API_KEY: ${SANDBOX_API_KEY}
+    ports:
+      - "8080:8080"

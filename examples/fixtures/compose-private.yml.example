@@ -1,0 +1,8 @@
+# Fictitious deployment. Do not run.
+services:
+  sandbox:
+    image: enterprise-public-cn-beijing.cr.volces.com/vefaas-public/all-in-one-sandbox:2.1.4
+    environment:
+      SANDBOX_API_KEY: ${SANDBOX_API_KEY}
+    ports:
+      - "127.0.0.1:8080:8080"
